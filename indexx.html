@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-Library - Digital Reading Platform">
+    <title>E-Library | Digital Reading Platform</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/book.svg">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-book-open me-2"></i>E-Library
+            </a>
+            
+            <!-- Mobile menu button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" aria-current="page">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">
+                            <i class="fas fa-list"></i> Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#featured">
+                            <i class="fas fa-star"></i> Featured
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#recent">
+                            <i class="fas fa-clock"></i> Recent
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Search Bar -->
+                <form class="d-flex me-3" role="search" aria-label="Search books">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search books, authors..." 
+                               aria-label="Search books" id="searchInput">
+                        <button class="btn btn-light" type="submit" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- User Actions -->
+                <div class="d-flex">
+                    <button class="btn btn-outline-light me-2" id="themeToggle" aria-label="Toggle dark/light mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn btn-outline-light me-2" id="fontSizeToggle" aria-label="Adjust font size">
+                        <i class="fas fa-text-height"></i>
+                    </button>
+                    <a href="#login" class="btn btn-light" role="button">
+                        <i class="fas fa-user"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container mt-5 pt-4">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section py-5" aria-labelledby="hero-heading">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 id="hero-heading" class="display-4 fw-bold mb-4">Welcome to Your Digital Library</h1>
+                    <p class="lead mb-4">Access thousands of books, journals, and articles anytime, anywhere. Our platform is designed with accessibility and user experience at its core.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#featured" class="btn btn-primary btn-lg" role="button">
+                            <i class="fas fa-book-reader me-2"></i>Start Reading
+                        </a>
+                        <button class="btn btn-outline-primary btn-lg" id="audioGuideBtn" aria-label="Start audio guide">
+                            <i class="fas fa-volume-up me-2"></i>Audio Guide
+                        </button>
+                    </div>
+                    
+                    <!-- Accessibility Features -->
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h3 class="h5"><i class="fas fa-universal-access me-2"></i>Accessibility Features</h3>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <span class="badge bg-success">Screen Reader Ready</span>
+                            <span class="badge bg-success">Keyboard Navigation</span>
+                            <span class="badge bg-success">High Contrast</span>
+                            <span class="badge bg-success">Text Resize</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Digital library with books on shelves" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="py-5" aria-labelledby="categories-heading">
+            <h2 id="categories-heading" class="text-center mb-5">Browse by Category</h2>
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card card h-100" role="button" tabindex="0">
+                        <div class="card-body text-center">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-science text-primary fa-3x"></i>
+                            </div>
+                            <h3 class="h5">Science</h3>
+                            <p class="text-muted">512 books</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card card h-100" role="button" tabindex="0">
+                        <div class="card-body text-center">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-book text-success fa-3x"></i>
+                            </div>
+                            <h3 class="h5">Literature</h3>
+                            <p class="text-muted">1,234 books</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card card h-100" role="button" tabindex="0">
+                        <div class="card-body text-center">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-laptop-code text-warning fa-3x"></i>
+                            </div>
+                            <h3 class="h5">Technology</h3>
+                            <p class="text-muted">845 books</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card card h-100" role="button" tabindex="0">
+                        <div class="card-body text-center">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-heartbeat text-danger fa-3x"></i>
+                            </div>
+                            <h3 class="h5">Health</h3>
+                            <p class="text-muted">367 books</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Books -->
+        <section id="featured" class="py-5" aria-labelledby="featured-heading">
+            <h2 id="featured-heading" class="text-center mb-5">Featured Books</h2>
+            <div class="row g-4" id="featuredBooks">
+                <!-- Books will be loaded here dynamically -->
+            </div>
+        </section>
+
+        <!-- Reading Stats -->
+        <section class="stats-section py-5 bg-light rounded" aria-label="Reading Statistics">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <h3 class="display-5 fw-bold text-primary" id="totalBooks">10,256</h3>
+                        <p class="text-muted">Total Books</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <h3 class="display-5 fw-bold text-success" id="activeReaders">2,843</h3>
+                        <p class="text-muted">Active Readers</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <h3 class="display-5 fw-bold text-warning" id="pagesRead">1.2M</h3>
+                        <p class="text-muted">Pages Read Today</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <h3 class="display-5 fw-bold text-danger" id="newBooks">124</h3>
+                        <p class="text-muted">New This Week</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reader Interface Demo -->
+        <section class="reader-demo py-5" aria-labelledby="reader-heading">
+            <h2 id="reader-heading" class="text-center mb-5">Reading Interface Preview</h2>
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h3 class="h5 mb-0">The Digital Reader</h3>
+                    <div class="reader-controls">
+                        <button class="btn btn-sm btn-light me-2" id="prevPage" aria-label="Previous page">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="text-light">Page <span id="currentPage">1</span> of 5</span>
+                        <button class="btn btn-sm btn-light ms-2" id="nextPage" aria-label="Next page">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="reader-content" id="readerContent">
+                        <p class="lead">Welcome to the future of reading. This demo shows how our e-library presents content in a clean, accessible format.</p>
+                        <p>You can adjust text size, contrast, and even use text-to-speech for an enhanced reading experience. Our platform supports multiple reading modes to reduce eye strain.</p>
+                        <p>The interface is fully responsive, meaning you can enjoy your books on any device - from smartphones to desktop computers.</p>
+                        <p>Accessibility features include:</p>
+                        <ul>
+                            <li>Screen reader compatibility</li>
+                            <li>Keyboard navigation</li>
+                            <li>High contrast modes</li>
+                            <li>Text resizing without breaking layout</li>
+                        </ul>
+                        <p>Try the controls above to navigate between pages!</p>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" id="increaseFont" aria-label="Increase font size">
+                                <i class="fas fa-plus"></i> A
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" id="decreaseFont" aria-label="Decrease font size">
+                                <i class="fas fa-minus"></i> A
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" id="toggleContrast" aria-label="Toggle high contrast">
+                                <i class="fas fa-adjust"></i>
+                            </button>
+                        </div>
+                        <div class="mt-2 mt-md-0">
+                            <button class="btn btn-primary btn-sm" id="readAloud" aria-label="Read aloud">
+                                <i class="fas fa-volume-up me-1"></i> Read Aloud
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5" aria-label="Footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="h4 mb-3">
+                        <i class="fas fa-book-open me-2"></i>E-Library
+                    </h3>
+                    <p>An accessible digital library platform designed with human-computer interaction principles in mind.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-white me-3" aria-label="Facebook">
+                            <i class="fab fa-facebook fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-white me-3" aria-label="Twitter">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-white" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin fa-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h4 class="h5 mb-3">Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-light text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#categories" class="text-light text-decoration-none">Categories</a></li>
+                        <li class="mb-2"><a href="#featured" class="text-light text-decoration-none">Featured Books</a></li>
+                        <li class="mb-2"><a href="#recent" class="text-light text-decoration-none">Recent Additions</a></li>
+                        <li><a href="#accessibility" class="text-light text-decoration-none">Accessibility Guide</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h4 class="h5 mb-3">Accessibility Statement</h4>
+                    <p>We are committed to ensuring digital accessibility for people with disabilities. Our platform conforms to WCAG 2.1 Level AA standards.</p>
+                    <p>For assistance, contact our accessibility team at:</p>
+                    <p><i class="fas fa-envelope me-2"></i>accessibility@elibrary.com</p>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <p>&copy; 2024 E-Library. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Human-Computer Interaction Project | Designed with UX Principles</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="btn btn-primary btn-floating" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Modal for Book Details -->
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookModalLabel">Book Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="bookModalBody">
+                    <!-- Book details will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="readBookBtn">Read Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
